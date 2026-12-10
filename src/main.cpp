@@ -1,4 +1,3 @@
-
 #include <iostream>
 using namespace std;
 
@@ -8,7 +7,6 @@ bool isBinary(long long number)
     {
         return true;
     }
-
     while (number > 0)
     {
         int digit = number % 10;
@@ -20,7 +18,6 @@ bool isBinary(long long number)
 
         number = number / 10;
     }
-
     return true;
 }
 
@@ -34,32 +31,25 @@ long long binaryToDecimal(long long binary)
         int digit = binary % 10;
 
         decimal = decimal + (digit * base);
-
         base = base * 2;
-
         binary = binary / 10;
     }
-
     return decimal;
 }
 
 int main()
 {
     int pilihan;
-
     do
     {
         cout << "       BASEFLIP\n";
         cout << "  Number Base Converter\n";
         cout << "----------------------------\n\n";
-
         cout << "[1] Binary to Decimal\n";
         cout << "[2] Decimal to Binary\n";
         cout << "[3] Decimal to Hexadecimal\n";
         cout << "[4] Hexadecimal to Decimal\n\n";
-
         cout << "[0] Exit\n\n";
-
         cout << "----------------------------\n";
         cout << "Select option: ";
         cin >> pilihan;
@@ -70,7 +60,6 @@ int main()
         case 1:
         {
             long long binary;
-
             cout << "Enter binary number: ";
             cin >> binary;
 
