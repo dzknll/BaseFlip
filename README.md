@@ -22,6 +22,10 @@ g++ -std=c++17 -Wall -Wextra -pedantic src/main.cpp -o baseflip
 
 ./baseflip
 
-## Status
+## Version
 
-Early development.
+baseflip 0.1.0
+
+## Author
+
+Dzaka Naylan Luqmansyah
