@@ -43,16 +43,21 @@ long long binaryToDecimal(long long binary)
 
     return decimal;
 }
-long long decimaltoBinary(long long decimal)
+string decimalToBinary(long long decimal)
 {
-    long long binary = 0;
-    long long base = 1;
+    if (decimal == 0)
+    {
+        return "0";
+    }
+
+    string binary = "";
 
     while (decimal > 0)
     {
-        int sisa = decimal % 2;
-        binary = binary + (sisa * base);
-        base = base * 10;
+        int remainder = decimal % 2;
+
+        binary = char('0' + remainder) + binary;
+
         decimal = decimal / 2;
     }
 
@@ -147,7 +152,7 @@ int main()
             else
             {
                 cout << "Binary: "
-                     << decimaltoBinary(decimal) << "\n";
+                     << decimalToBinary(decimal) << "\n";
             }
 
             break;
