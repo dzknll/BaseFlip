@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <string>
 using namespace std;
 
 bool isBinary(long long number)
@@ -42,6 +43,40 @@ long long binaryToDecimal(long long binary)
 
     return decimal;
 }
+long long decimaltoBinary(long long decimal)
+{
+    long long binary = 0;
+    long long base = 1;
+
+    while (decimal > 0)
+    {
+        int sisa = decimal % 2;
+        binary = binary + (sisa * base);
+        base = base * 10;
+        decimal = decimal / 2;
+    }
+
+    return binary;
+}
+string decimalToHex(long long decimal)
+{
+    if (decimal == 0)
+    {
+        return "0";
+    }
+
+    string Hexnum = "0123456789ABCDEF";
+    string hex = "";
+
+    while (decimal > 0)
+    {
+        int sisa = decimal % 16;
+        hex = Hexnum[sisa] + hex;
+        decimal = decimal / 16;
+    }
+
+    return hex;
+}
 
 int main()
 {
@@ -64,18 +99,28 @@ int main()
         cout << "Select option: ";
         cin >> pilihan;
 
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            pilihan = -1;
+        }
+
         switch (pilihan)
         {
 
         case 1:
         {
-            long long binary;
+            long long binary = 0;
 
             cout << "Enter binary number: ";
             cin >> binary;
 
-            if (binary < 0 || !isBinary(binary))
+            if (cin.fail() || binary < 0 || !isBinary(binary))
             {
+                cin.clear();
+                cin.ignore(10000, '\n');
+
                 cout << "Invalid binary number.\n";
             }
             else
@@ -83,18 +128,52 @@ int main()
                 cout << "Decimal: "
                      << binaryToDecimal(binary) << "\n";
             }
-
             break;
         }
 
         case 2:
-            cout << "Decimal to Binary\n";
+        {
+            long long decimal;
+
+            cout << "Enter Decimal number: ";
+            cin >> decimal;
+
+            if (cin.fail() || decimal < 0)
+            {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "Invalid decimal number.\n";
+            }
+            else
+            {
+                cout << "Binary: "
+                     << decimaltoBinary(decimal) << "\n";
+            }
+
             break;
+        }
 
         case 3:
-            cout << "Decimal to Hexadecimal\n";
-            break;
+        {
+            long long decimal;
 
+            cout << "Enter Decimal number: ";
+            cin >> decimal;
+
+            if (cin.fail() || decimal < 0)
+            {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "Invalid decimal number.\n";
+            }
+            else
+            {
+                cout << "Hexadecimal: "
+                     << decimalToHex(decimal) << "\n";
+            }
+
+            break;
+        }
         case 4:
             cout << "Hexadecimal to Decimal\n";
             break;

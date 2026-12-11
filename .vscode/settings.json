@@ -1,0 +1,7 @@
+
+{
+    "code-runner.runInTerminal": true,
+    "code-runner.executorMap": {
+        "cpp": "cd \"$workspaceRoot\" && mkdir -p build && g++ -std=c++17 -Wall -Wextra -pedantic \"$fullFileName\" -o build/baseflip && ./build/baseflip"
+    }
+}
