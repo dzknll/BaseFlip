@@ -5,8 +5,8 @@ A lightweight number base conversion tool written in C++.
 ## Features
 
 - [x] Binary to Decimal
-- [ ] Decimal to Binary
-- [ ] Decimal to Hexadecimal
+- [x] Decimal to Binary
+- [x] Decimal to Hexadecimal
 - [ ] Hexadecimal to Decimal
 
 ## Requirements
@@ -16,12 +16,18 @@ A lightweight number base conversion tool written in C++.
 
 ## Build
 
-g++ -std=c++17 -Wall -Wextra -pedantic src/main.cpp -o baseflip
+mkdir -p build
+
+g++ -std=c++17 -Wall -Wextra -pedantic src/main.cpp -o build/baseflip
 
 ## Usage
 
-./baseflip
+./build/baseflip
 
-## Status
+## Version
 
-Early development.
+baseflip 0.1.0
+
+## Author
+
+Dzaka Naylan Luqmansyah
