@@ -7,7 +7,7 @@ A lightweight number base conversion tool written in C++.
 - [x] Binary to Decimal
 - [x] Decimal to Binary
 - [x] Decimal to Hexadecimal
-- [ ] Hexadecimal to Decimal
+- [x] Hexadecimal to Decimal
 
 ## Requirements
 

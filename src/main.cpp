@@ -24,6 +24,27 @@ bool isBinary(long long number)
 
     return true;
 }
+bool isHexadecimal(string hex)
+{
+    if (hex.empty() || hex.length() > 15)
+    {
+        return false;
+    }
+
+    for (char digit : hex)
+    {
+        bool isAngka = (digit >= '0' && digit <= '9');
+        bool isKapital = (digit >= 'A' && digit <= 'F');
+        bool isKecil = (digit >= 'a' && digit <= 'f');
+
+        if (!isAngka && !isKapital && !isKecil)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
 
 long long binaryToDecimal(long long binary)
 {
@@ -82,6 +103,32 @@ string decimalToHex(long long decimal)
 
     return hex;
 }
+long long hexToDecimal(string hex)
+{
+    long long decimal = 0;
+
+    for (char digit : hex)
+    {
+        int value;
+
+        if (digit >= '0' && digit <= '9')
+        {
+            value = digit - '0';
+        }
+        else if (digit >= 'A' && digit <= 'F')
+        {
+            value = digit - 'A' + 10;
+        }
+        else if (digit >= 'a' && digit <= 'f')
+        {
+            value = digit - 'a' + 10;
+        }
+
+        decimal = (decimal * 16) + value;
+    }
+
+    return decimal;
+}
 
 int main()
 {
@@ -90,9 +137,7 @@ int main()
     do
     {
         cout << "       BASEFLIP\n";
-        cout << "  Number Base Converter\n";
-        cout << "----------------------------\n\n";
-
+        cout << "----------------------------\n";
         cout << "[1] Binary to Decimal\n";
         cout << "[2] Decimal to Binary\n";
         cout << "[3] Decimal to Hexadecimal\n";
@@ -180,9 +225,24 @@ int main()
             break;
         }
         case 4:
-            cout << "Hexadecimal to Decimal\n";
-            break;
+        {
+            string hex;
 
+            cout << "Enter Hexadecimal number: ";
+            cin >> hex;
+
+            if (!isHexadecimal(hex))
+            {
+                cout << "Invalid hexadecimal number.\n";
+            }
+            else
+            {
+                cout << "Decimal: "
+                     << hexToDecimal(hex) << "\n";
+            }
+
+            break;
+        }
         case 0:
             cout << "BaseFlip terminated.\n";
             break;
